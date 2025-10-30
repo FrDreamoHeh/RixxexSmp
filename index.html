@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rixxex SMP</title>
+<style>
+@import url('https://fonts.cdnfonts.com/css/minecraft-4');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Minecraft', sans-serif;
+}
+body, html {
+  height: 100%;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+}
+video.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.5);
+}
+header {
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+}
+header h1 {
+  font-size: 3em;
+  color: #00ff90;
+  text-shadow: 0 0 15px #00ff90, 0 0 30px #00ff90;
+}
+nav button {
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #00ff90;
+  color: #00ff90;
+  padding: 10px 20px;
+  margin: 0 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+nav button:hover {
+  background: #00ff90;
+  color: #000;
+  box-shadow: 0 0 15px #00ff90;
+}
+.content, .page {
+  margin-top: 8%;
+  display: none;
+}
+#home {
+  display: block;
+}
+.page {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  margin: 5% auto;
+}
+input {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 80%;
+  border: none;
+  border-radius: 5px;
+}
+.btn {
+  background: #00ff90;
+  border: none;
+  padding: 10px 20px;
+  color: #000;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn:hover {
+  background: #00ffff;
+  box-shadow: 0 0 15px #00ffff;
+}
+.back-btn {
+  background: #ff5555;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.back-btn:hover {
+  background: #ff9999;
+}
+.glow-text {
+  font-size: 1.3em;
+  color: #00ffff;
+  text-shadow: 0 0 15px cyan, 0 0 25px cyan;
+  animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+  from { text-shadow: 0 0 10px cyan; }
+  to { text-shadow: 0 0 25px cyan; }
+}
+a.discord {
+  display: inline-block;
+  color: #00bfff;
+  text-decoration: none;
+  font-weight: bold;
+  text-shadow: 0 0 10px #00bfff;
+  margin-top: 10px;
+}
+a.discord:hover {
+  text-shadow: 0 0 25px #00bfff;
+}
+</style>
+</head>
+<body>
+
+<!-- Background video -->
+<video autoplay muted loop class="bg">
+  <source src="https://cdn.discordapp.com/attachments/1430506426639585300/1433373590975152128/From_KlickPin_CF__Pinterest___.mp4?ex=690474ae&is=6903232e&hm=906669dc12bb441b8502ab2db1a4b512bcf60b474845d083bcd1004fc58bfc0a&" type="video/mp4">
+</video>
+
+<header>
+  <h1>Rixxex SMP</h1>
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('shop')">Shop</button>
+    <button onclick="showPage('login')">Login</button>
+    <button onclick="showPage('register')">Register</button>
+    <button onclick="showPage('profile')">Profile</button>
+  </nav>
+</header>
+
+<div id="home" class="content">
+  <h2>Welcome to Rixxex SMP</h2>
+  <p class="glow-text">Survive, Build, and Conquer with your friends!</p>
+</div>
+
+<div id="shop" class="page">
+  <h2>🛒 Mcfa Account</h2>
+  <p class="glow-text">Join this Discord server for MCFA Account in Low and Budget Prices!</p>
+  <a href="https://discord.gg/GRqxbBta" target="_blank" class="discord">💎 Join MCFA Discord</a><br>
+  <button class="back-btn" onclick="showPage('home')">⬅ Back</button>
+</div>
+
+<div id="login" class="page">
+  <h2>Login</h2>
+  <input type="text" id="loginEmail" placeholder="Gmail">
+  <input type="password" id="loginPass" placeholder="Password">
+  <button class="btn" onclick="login()">Login</button>
+  <p id="loginMsg"></p>
+  <button class="back-btn" onclick="showPage('home')">⬅ Back</button>
+</div>
+
+<div id="register" class="page">
+  <h2>Register</h2>
+  <input type="text" id="regEmail" placeholder="Gmail">
+  <input type="password" id="regPass" placeholder="Password (7-20 chars)">
+  <input type="text" id="regUser" placeholder="Username">
+  <button class="btn" onclick="register()">Register</button>
+  <p id="regMsg"></p>
+  <button class="back-btn" onclick="showPage('home')">⬅ Back</button>
+</div>
+
+<div id="profile" class="page">
+  <h2>Your Profile</h2>
+  <p id="profileData">Please login to view your profile.</p>
+  <button class="back-btn" onclick="showPage('home')">⬅ Back</button>
+</div>
+
+<script>
+let users = [];
+
+function showPage(id) {
+  document.querySelectorAll('.content, .page').forEach(p => p.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
+
+function register() {
+  const email = document.getElementById('regEmail').value;
+  const pass = document.getElementById('regPass').value;
+  const user = document.getElementById('regUser').value;
+  const msg = document.getElementById('regMsg');
+  if (pass.length < 7 || pass.length > 20) {
+    msg.textContent = 'Weak Pass, use stronger password!';
+    msg.style.color = 'red';
+    return;
+  }
+  users.push({ email, pass, user });
+  msg.textContent = 'Registered! Now login.';
+  msg.style.color = 'lime';
+}
+
+function login() {
+  const email = document.getElementById('loginEmail').value;
+  const pass = document.getElementById('loginPass').value;
+  const msg = document.getElementById('loginMsg');
+  const user = users.find(u => u.email === email && u.pass === pass);
+  if (!users.find(u => u.email === email)) {
+    msg.textContent = "This Account Doesn't Exist, Please Register!";
+    msg.style.color = 'orange';
+  } else if (!user) {
+    msg.textContent = "Wrong Credentials, Please Enter Right!";
+    msg.style.color = 'red';
+  } else {
+    msg.textContent = 'Login Successful!';
+    msg.style.color = 'lime';
+    document.getElementById('profileData').innerHTML = `
+      <b>Username:</b> ${user.user}<br>
+      <b>Email:</b> ${user.email}
+    `;
+    showPage('profile');
+  }
+}
+
+showPage('home');
+</script>
+
+</body>
+</html>
